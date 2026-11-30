@@ -6,10 +6,9 @@
 <meta name="theme-color" content="#F4F0E6">
 <meta name="format-detection" content="telephone=no">
 <title>《和合太一穿芯链瓶》 Hehe Taiyi · 翡翠双瓶活链</title>
-<meta name="description" content="作品介绍 · 张铁城 王建 设计 · 北京玉尊源玉雕艺术有限责任公司 · 2026 天工玉石雕刻作品展">
+<meta name="description" content="展签 · 张铁城 王建 设计 · 北京玉尊源玉雕艺术有限责任公司 · 2026 天工玉石雕刻作品展">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='3' fill='%2346583F'/%3E%3Crect x='10' y='11' width='5' height='11' rx='1.4' fill='%23F4F0E6'/%3E%3Crect x='17' y='11' width='5' height='11' rx='1.4' fill='%23F4F0E6'/%3E%3C/svg%3E">
 <style>
-  /* 全文只用这一个字体：475 个字逐个校验过，没有任何一个字掉回系统字体 */
   @font-face{
     font-family:"KaiPen";
     src:url(assets/font.woff) format("woff");
@@ -60,40 +59,14 @@
     font-size:15.5px;color:var(--ink);text-align:justify;display:grid;gap:16px;
   }
 
-  /* ---- 作者与制作 ---- */
+  /* ---- 展签信息表：中文在上、英文在下，同参考页 ---- */
   .credits{
-    display:grid;grid-template-columns:auto 1fr;gap:7px 16px;
+    display:grid;grid-template-columns:auto 1fr;gap:8px 16px;
     font-size:14px;padding:2px 0;
   }
   .credits dt{color:var(--sub);letter-spacing:.16em;white-space:nowrap;}
   .credits dd{color:var(--ink);line-height:1.65;}
-  .credits .en{display:block;color:var(--sub);font-size:12px;letter-spacing:.03em;line-height:1.5;}
-
-  /* ---- 两位设计者 ---- */
-  .masters{display:grid;gap:20px;margin-top:4px;}
-  .masters-h{
-    font-size:13px;letter-spacing:.22em;color:var(--sub);font-weight:400;
-    padding-bottom:9px;border-bottom:1px solid var(--line);
-  }
-  .masters-lead{font-size:15px;text-align:justify;}
-  .master{padding-top:18px;border-top:1px solid var(--line);}
-  .master:first-of-type{border-top:0;padding-top:0;}
-  .master-head{display:grid;grid-template-columns:92px 1fr;gap:6px 14px;align-items:start;}
-  .master-head img{
-    width:92px;height:138px;object-fit:cover;display:block;
-    border:1px solid var(--line);background:var(--card);
-  }
-  .master-name{font-size:19px;letter-spacing:.14em;line-height:1.25;color:#1F1C17;}
-  .master-en{
-    font-size:11px;letter-spacing:.16em;color:var(--sub);
-    text-transform:uppercase;margin-top:3px;line-height:1.4;
-  }
-  .master-titles{list-style:none;margin-top:8px;font-size:12.8px;line-height:1.62;color:var(--sub);}
-  .master-titles li{position:relative;padding-left:.85em;}
-  .master-titles li::before{
-    content:"·";position:absolute;left:.05em;top:-.02em;color:var(--green);
-  }
-  .master-bio{font-size:15px;line-height:1.82;text-align:justify;margin-top:12px;}
+  .credits .en{display:block;color:var(--sub);font-size:12px;letter-spacing:.03em;line-height:1.55;margin-top:1px;}
 
   /* ---- 视频：竖屏 9:16，纸面上的“一格胶片” ---- */
   .art-film{
@@ -125,39 +98,57 @@
   .sound-tip.is-hidden{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(4px);}
   .sound-tip:active{transform:translateX(-50%) scale(.97);}
 
-  .meta{
-    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-    padding:14px 0;margin:2px 0;display:grid;gap:8px;font-size:14px;color:var(--sub);
-  }
-  .meta-en{color:var(--sub);font-size:12.5px;line-height:1.6;}
-
   /* ---- 展签原文 ---- */
+  .label-h{
+    font-size:13px;letter-spacing:.22em;color:var(--sub);font-weight:400;
+    padding-bottom:9px;border-bottom:1px solid var(--line);
+  }
   .label-quote{
     padding:15px 17px 14px;background:var(--card);
     border-left:2px solid var(--green);
   }
   .label-quote blockquote{
-    font-size:13.8px;line-height:1.95;color:var(--sub);text-align:justify;
+    font-size:14.2px;line-height:1.95;color:var(--ink);text-align:justify;
   }
   .label-quote figcaption{
     margin-top:10px;font-size:11.5px;letter-spacing:.14em;color:var(--sub);opacity:.9;
   }
-
-  /* ---- 三关：编号条目 ---- */
-  .gate{margin-top:-4px;font-size:15.5px;color:var(--ink);}
-  .gates{list-style:none;display:grid;gap:13px;}
-  .gates li{display:grid;grid-template-columns:1.6em 1fr;gap:0 4px;align-items:start;}
-  .gates .num{color:var(--green);font-weight:400;}
-  .gates b{color:#1F1C17;letter-spacing:.1em;}
-  .gates span.body{display:block;font-size:15px;line-height:1.85;}
-
-  /* ---- 片子里值得停一下的三处 ---- */
-  .looks{list-style:none;display:grid;gap:9px;font-size:15px;}
-  .looks li{position:relative;padding-left:1.1em;}
-  .looks li::before{
-    content:"·";position:absolute;left:.28em;top:-.02em;color:var(--green);font-weight:400;
+  .label-en{
+    font-size:13.6px;line-height:1.95;color:var(--sub);text-align:justify;
+    padding:0 2px;
   }
-  .looks b{color:#1F1C17;letter-spacing:.08em;}
+
+  /* ---- 两位传承人 ---- */
+  .masters{display:grid;gap:20px;margin-top:4px;}
+  .masters-h{
+    font-size:13px;letter-spacing:.22em;color:var(--sub);font-weight:400;
+    padding-bottom:9px;border-bottom:1px solid var(--line);
+  }
+  .masters-lead{font-size:15px;text-align:justify;}
+  .masters-lead-en{font-size:13.2px;color:var(--sub);text-align:justify;line-height:1.85;}
+  .master{padding-top:18px;border-top:1px solid var(--line);}
+  .master:first-of-type{border-top:0;padding-top:0;}
+  .master-head{display:grid;grid-template-columns:92px 1fr;gap:6px 14px;align-items:start;}
+  .master-head img{
+    width:92px;height:138px;object-fit:cover;display:block;
+    border:1px solid var(--line);background:var(--card);
+  }
+  .master-name{font-size:19px;letter-spacing:.14em;line-height:1.25;color:#1F1C17;}
+  .master-en{
+    font-size:11px;letter-spacing:.16em;color:var(--sub);
+    text-transform:uppercase;margin-top:3px;line-height:1.4;
+  }
+  .master-titles{list-style:none;margin-top:8px;font-size:12.8px;line-height:1.62;color:var(--sub);}
+  .master-titles li{position:relative;padding-left:.85em;}
+  .master-titles li::before{
+    content:"·";position:absolute;left:.05em;top:-.02em;color:var(--green);
+  }
+  .master-titles .en{
+    display:block;font-size:11.2px;letter-spacing:.03em;line-height:1.5;
+    color:var(--sub);opacity:.92;margin-top:1px;
+  }
+  .master-bio{font-size:15px;line-height:1.82;text-align:justify;margin-top:12px;}
+  .master-bio-en{font-size:13.2px;line-height:1.85;color:var(--sub);text-align:justify;margin-top:9px;}
 
   .byline{
     margin-top:26px;font-size:12px;letter-spacing:.18em;color:var(--sub);
@@ -169,9 +160,9 @@
     .wrap{padding:40px 34px 56px;}
     .work-title{font-size:32px;}
     .work-original{font-size:16px;}
-    .meta{font-size:14.5px;}
     .body-text{font-size:16px;}
-    .gates span.body{font-size:15.5px;}
+    .label-en{font-size:14.2px;}
+    .master-bio-en{font-size:13.8px;}
   }
   @media (prefers-reduced-motion:reduce){
     .wrap{animation:none;}
@@ -188,21 +179,25 @@
 
       <div class="body-text">
 
-        <!-- ===== 作者与制作：改这里 ===== -->
+        <!-- ===== 展签信息表 ===== -->
         <dl class="credits">
           <dt>设计</dt>
-          <dd>张铁城　王建<span class="en">Zhang Tiecheng · Wang Jian</span></dd>
+          <dd>张铁城　王建<span class="en">Designers: Zhang Tiecheng · Wang Jian</span></dd>
           <dt>制作</dt>
-          <dd>魏松松　叶健　于正全</dd>
+          <dd>魏松松　叶健　于正全<span class="en">Executed by: Wei Songsong · Ye Jian · Yu Zhengquan</span></dd>
           <dt>材质</dt>
-          <dd>翡翠</dd>
+          <dd>翡翠<span class="en">Material: Jadeite</span></dd>
           <dt>编号</dt>
-          <dd>260138</dd>
+          <dd>260138<span class="en">Exhibit No.: 260138</span></dd>
+          <dt>创作年代</dt>
+          <dd>2025 年<span class="en">Year: 2025</span></dd>
           <dt>送展</dt>
-          <dd>北京玉尊源玉雕艺术有限责任公司</dd>
+          <dd>北京玉尊源玉雕艺术有限责任公司<span class="en">Exhibited by: Beijing Yuzunyuan Jade Carving Art Co., Ltd.</span></dd>
+          <dt>展览</dt>
+          <dd>2026 天工玉石雕刻作品展 · 北京<span class="en">Exhibition: 2026 Tiangong Jade and Stone Carving Exhibition, Beijing</span></dd>
         </dl>
 
-        <!-- ===== 视频：换片子只需替换 assets/film.mp4 ===== -->
+        <!-- ===== 视频 ===== -->
         <figure class="art-film">
           <video id="film"
                  src="assets/film.mp4"
@@ -220,44 +215,19 @@
           </button>
         </figure>
 
-        <div class="meta">
-          <div>创作年代：2025 年</div>
-          <div>2026 天工玉石雕刻作品展 · 北京</div>
-          <div>
-            <div>2026 年 10 月 22—26 日　中国国际展览中心（朝阳馆）5 号馆</div>
-            <div class="meta-en">2026 Tiangong Jade and Stone Carving Exhibition, Beijing</div>
-          </div>
-        </div>
-
-        <p>两瓶联体，悬在一座透雕花座上。瓶盖被金链提起，盖下各垂一条玉链，直直探进瓶口，没入瓶腹。</p>
-        <p>链子不在瓶外打结，也不是装上去的——它和瓶身、和那一圈环，都是从料里一点点掏出来的。</p>
-
+        <!-- ===== 展签原文（中英） ===== -->
+        <h2 class="label-h">展签 · Exhibition Label</h2>
         <figure class="label-quote">
           <blockquote>此作品选用质地细润的翡翠雕琢而成，主体为双瓶联体造型：两瓶紧紧相依，器形端庄饱满；瓶身两侧雕缠枝莲纹，疏密有度，两瓶相接处作海棠形开光，一面刻“一团和气”，一面刻“富贵牡丹”，局部俏色点缀祥云，取“和合成双，岁岁平安”之吉兆。作品尽显北京玉雕宫廷气韵，复古之风下内藏玲珑：提起瓶盖，两盖各连一条细链直入瓶中，在双瓶并连的复杂空间结构内实现一条可自由移动的活链闭环；任何一环计算失误都会导致整器报废，是手上功夫与三维动态思维的极致结合。手工技艺的顶峰不在复杂堆砌，而在解决前所未有的系统性难题并赋予其文化灵魂——此作拓展了玉雕的边界，推动玉雕从“制作”迈向“创作”。</blockquote>
           <figcaption>展签原文 · 2026 天工玉石雕刻作品展</figcaption>
         </figure>
+        <p class="label-en">Carved from fine-grained, lustrous jadeite, the work takes the form of twin conjoined vases standing close together, dignified and full in contour. The bodies are carved on both sides with interlacing lotus scrolls, well balanced in density; where the two vases meet, a crabapple-shaped (haitang) panel is reserved, inscribed on one side with “One Harmonious Spirit” and on the other with “Peonies in Splendor”; accents of the stone’s natural color enrich the surface with auspicious clouds, invoking the blessing “harmony in pairs, peace through the years.” The work fully conveys the courtly air of Beijing jade carving; within its revival of ancient forms lies hidden ingenuity: lift the lids, and each lid draws up a fine chain that descends straight into the vase, realizing within the complex spatial structure of the conjoined vases a closed loop of freely moving live chain. A single miscalculated link would ruin the whole vessel — the ultimate union of handcraft and three-dimensional spatial thinking. The summit of handcraft lies not in piling up complexity, but in solving an unprecedented systemic challenge and endowing it with cultural soul. This work extends the boundaries of jade carving, carrying it from “making” toward “creating.”</p>
 
-        <p class="gate">玉雕行把这种活链叫“链子活”，向称绝技。一件穿芯链瓶要过三关：料、环、穿。</p>
-
-        <ol class="gates">
-          <li><span class="num">一</span><span class="body"><b>料。</b>整块翡翠必须干净到底。掏膛一旦开始，料子里藏着的一道暗裂就会在链节上崩开——前面所有的工，全白做。</span></li>
-          <li><span class="num">二</span><span class="body"><b>环。</b>每一节环都要完整无缺、大小一致、薄厚均匀，还得真能转动。链不是接上去的：先把料留成链，再把环与环之间的空隙一点点剔空。</span></li>
-          <li><span class="num">三</span><span class="body"><b>穿。</b>这一关最难。两条链穿过瓶口、进到瓶腹、在里面转弯接着走，最后在看不见的腔体里闭合成环。刀在瓶外，图纸在脑子里。</span></li>
-        </ol>
-
-        <p>任何一环失手，整器即废。这不是修辞：一条链断在中间，取不出来，也补不回去，整块料子连同前面所有的工一起作废。所以这件东西的成败，早在下第一刀之前就定了大半。</p>
-
-        <p class="gate">片子里值得停一下的三处：</p>
-
-        <ul class="looks">
-          <li><b>两枚镂空团寿牌</b>，串在两条垂链的中段，是活环的一节。</li>
-          <li><b>瓶腹前那条散链</b>，不与瓶身相连，可以整条提起、绕瓶一周。</li>
-          <li><b>海棠开光</b>，两瓶相接的地方，一面“一团和气”，一面“富贵牡丹”；旁边那一小片翠色，是料的俏色，雕成了祥云。</li>
-        </ul>
-
+        <!-- ===== 两位传承人（中英） ===== -->
         <section class="masters">
-          <h2 class="masters-h">两位设计者 · THE MAKERS</h2>
+          <h2 class="masters-h">两位传承人 · THE INHERITORS</h2>
           <p class="masters-lead">张铁城与王建同为中国工艺美术大师，同在 1997 年 8 月成立的北京玉尊源玉雕艺术有限责任公司任事：张铁城任总工艺师，王建任董事长。公司以北京皇家宫廷玉器为主，是拥有“双国大师”工作室的玉雕企业。</p>
+          <p class="masters-lead-en">Zhang Tiecheng and Wang Jian, both Chinese Masters of Arts and Crafts, serve at Beijing Yuzunyuan Jade Carving Art Co., Ltd., founded in August 1997: Zhang as chief craftsman and Wang as chairman. Devoted to Beijing court-style jade, the company is a jade-carving enterprise whose studio is headed by two national masters.</p>
 
           <div class="master">
             <div class="master-head">
@@ -266,15 +236,16 @@
                 <div class="master-name">张铁城</div>
                 <div class="master-en">Zhang Tiecheng</div>
                 <ul class="master-titles">
-                  <li>中国工艺美术大师（第六届）</li>
-                  <li>国家级非物质文化遗产传承人</li>
-                  <li>北京市人大代表 · 北京市劳动模范</li>
-                  <li>享受国务院特殊津贴专家</li>
-                  <li>北京玉尊源玉雕总工艺师</li>
+                  <li>中国工艺美术大师（第六届）<span class="en">Chinese Master of Arts and Crafts (6th Session)</span></li>
+                  <li>国家级非物质文化遗产传承人<span class="en">National-Level Representative Inheritor of Intangible Cultural Heritage</span></li>
+                  <li>北京市人大代表 · 北京市劳动模范<span class="en">Deputy to the Beijing Municipal People's Congress · Beijing Model Worker</span></li>
+                  <li>享受国务院特殊津贴专家<span class="en">Expert Receiving Special Government Allowance of the State Council</span></li>
+                  <li>北京玉尊源玉雕总工艺师<span class="en">Chief Craftsman, Beijing Yuzunyuan Jade Carving</span></li>
                 </ul>
               </div>
             </div>
             <p class="master-bio">1967 年生于北京。技艺全面，风格独特，作品承北京皇家宫廷玉器一路——雄浑、庄重、沉稳、富丽典雅。2003 年参与奥运徽宝“中国印”的制作；2005 年负责故宫博物院授权清“二十五宝玺”的首次仿制；2006 年参与北京奥运和残奥会“金镶玉”奖牌的设计，2008 年由北京奥组委指定承担奥运奖牌玉环的制作。其后又参与上海世博徽宝、北京冬奥徽宝等十余款重大纪念玉玺项目，是中国近代礼玉文化的先行者。</p>
+            <p class="master-bio-en">Born in Beijing in 1967. A carver of all-round skill and distinctive style, he carries on the Beijing court tradition of jade carving — majestic, dignified, composed, rich and elegant. In 2003 he took part in making the “China Seal,” the emblem seal of the Olympic Games; in 2005 he directed the first authorized reproduction of the “Twenty-Five Imperial Seals” of the Qing dynasty for the Palace Museum; in 2006 he joined in designing the “gold-with-jade” medals for the Beijing Olympic and Paralympic Games, and in 2008 BOCOG designated him to produce the jade rings for the Olympic medals. He went on to contribute to the Shanghai World Expo emblem seal, the Beijing Winter Olympics emblem seal and more than ten major commemorative jade-seal projects — a pioneer of China's modern ritual jade culture.</p>
           </div>
 
           <div class="master">
@@ -284,21 +255,19 @@
                 <div class="master-name">王建</div>
                 <div class="master-en">Wang Jian</div>
                 <ul class="master-titles">
-                  <li>中国工艺美术大师（第八届）</li>
-                  <li>北京市级非物质文化遗产传承人</li>
-                  <li>印玺制作技艺传承人</li>
-                  <li>“德艺双馨”大师称号</li>
-                  <li>北京玉尊源玉雕总监制</li>
+                  <li>中国工艺美术大师（第八届）<span class="en">Chinese Master of Arts and Crafts (8th Session)</span></li>
+                  <li>北京市级非物质文化遗产传承人<span class="en">Municipal-Level Representative Inheritor of Intangible Cultural Heritage (Beijing)</span></li>
+                  <li>印玺制作技艺传承人<span class="en">Inheritor of the Craft of Imperial Seal Making</span></li>
+                  <li>“德艺双馨”大师称号<span class="en">Master of “Virtue and Artistry in One”</span></li>
+                  <li>北京玉尊源玉雕总监制<span class="en">General Supervisor, Beijing Yuzunyuan Jade Carving</span></li>
                 </ul>
               </div>
             </div>
             <p class="master-bio">1960 年生于北京玉器世家，先后师从中国工艺美术大师郭石林、王耀堂。现任北京工艺美术行业协会副会长、北京玉尊源玉雕艺术有限责任公司董事长。从事玉石雕刻四十余年，凭着丰富的经验参与设计了众多国家重点玉雕工程，并多年致力于传统玉文化的传播。</p>
+            <p class="master-bio-en">Born in Beijing in 1960 into a jade-carving family, he studied successively under Chinese Masters of Arts and Crafts Guo Shilin and Wang Yaotang. He now serves as vice president of the Beijing Arts and Crafts Industry Association and chairman of Beijing Yuzunyuan Jade Carving Art Co., Ltd. With more than forty years in jade carving, his extensive experience has contributed to the design of numerous national key jade-carving projects, and he has long devoted himself to promoting traditional jade culture.</p>
           </div>
         </section>
 
-        <p>公司成立以来，多次承接国家重点玉雕工程：2004 年北京奥组委授权制作的“奥运徽宝典藏版”，创下当时工美行业单项产品销售额过亿元的纪录；2009 年起受世界文化遗产保护基金会指定，承担故宫博物院“乾隆花园”内部装饰玉器的修复；2018 年以“国粹芳华”参加中非论坛，2024 年再赴中法论坛。</p>
-
-        <p>从一枚奖牌上的玉环，到一条穿过瓶腹的玉链，是同一种东西：把一块料的余地算到分毫，然后才敢下刀。</p>
       </div>
 
       <div class="foot-rule"></div>
@@ -314,7 +283,6 @@
 
     function hideTip(){ tip.classList.add('is-hidden'); }
 
-    // 静音自动播放时提示开声音；已在出声则不提示
     if(!v.muted) hideTip();
 
     tip.addEventListener('click', function(e){
@@ -325,14 +293,11 @@
       hideTip();
     });
 
-    // 用户自己点开声音后就不再提示
     v.addEventListener('volumechange', function(){ if(!v.muted) hideTip(); });
 
-    // iOS 低电量模式会拒绝自动播放：给一次点击继续播放
     var p = v.play();
     if(p && p.catch) p.catch(function(){ /* 等用户点播放条 */ });
 
-    // 视频播完一轮后隐藏提示（loop 不会触发 ended，这里只兜底）
     v.addEventListener('playing', function(){ if(!v.muted) hideTip(); }, {once:false});
   })();
 </script>
