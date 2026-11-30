@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F4F0E6">
 <meta name="format-detection" content="telephone=no,email=no">
 <title>开幕式报名</title>
-<meta name="description" content="开幕式报名表 · 填写后复制报名信息微信发送给主办方">
+<meta name="description" content="开幕式报名表 · 填写提交后发送至主办方邮箱">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='3' fill='%23B0402E'/%3E%3Crect x='10' y='12' width='12' height='3' rx='1.4' fill='%23F4F0E6'/%3E%3Crect x='10' y='17' width='8' height='3' rx='1.4' fill='%23F4F0E6'/%3E%3C/svg%3E">
 <style>
 @font-face{
@@ -124,7 +124,7 @@ footer{text-align:center;font-size:12px;color:#9A8F7D;margin-top:36px;letter-spa
   <div class="eyebrow">报名表 · REGISTRATION</div>
   <h1>开幕式报名</h1>
   <p class="ensub">Opening Ceremony · Registration</p>
-  <p class="guide">请填写以下信息。提交后将生成报名内容，复制后通过微信发送给主办方即可完成报名。</p>
+  <p class="guide">请填写以下信息。提交后，报名信息将发送至主办方邮箱；您也可以复制报名内容，通过微信发送给主办方。</p>
 
   <form id="form" class="panel" novalidate>
     <div class="field" id="f-name">
@@ -137,15 +137,39 @@ footer{text-align:center;font-size:12px;color:#9A8F7D;margin-top:36px;letter-spa
       <input id="phone" name="phone" type="tel" inputmode="tel" maxlength="11" autocomplete="tel" placeholder="11 位手机号">
       <div class="err">请填写正确的 11 位手机号</div>
     </div>
+    <div class="field" id="f-wechat">
+      <label for="wechat">微信</label>
+      <input id="wechat" name="wechat" type="text" maxlength="50" autocomplete="off" placeholder="选填，微信号">
+    </div>
     <div class="field" id="f-email">
       <label for="email">邮箱</label>
       <input id="email" name="email" type="email" autocomplete="email" placeholder="选填">
       <div class="err">邮箱格式不正确</div>
     </div>
-    <div class="field" id="f-remark">
-      <label for="remark">备注</label>
-      <textarea id="remark" name="remark" maxlength="200" placeholder="选填，如随行人数、特殊需求等"></textarea>
-      <div class="err">备注请控制在 200 字以内</div>
+    <div class="field" id="f-org">
+      <label for="org">机构 / 公司</label>
+      <input id="org" name="organization" type="text" maxlength="60" autocomplete="organization" placeholder="选填">
+    </div>
+    <div class="field" id="f-title">
+      <label for="title">职务</label>
+      <input id="title" name="title" type="text" maxlength="30" autocomplete="organization-title" placeholder="选填">
+    </div>
+    <div class="field" id="f-inviter">
+      <label for="inviter">邀约人</label>
+      <input id="inviter" name="inviter" type="text" maxlength="30" placeholder="选填，邀请您参加的朋友 / 同事">
+    </div>
+    <div class="field" id="f-date">
+      <label for="date">参与日期</label>
+      <input id="date" name="date" type="date">
+    </div>
+    <div class="field" id="f-timeslot">
+      <label for="timeslot">参与时段</label>
+      <input id="timeslot" name="timeslot" type="text" maxlength="30" placeholder="选填，如 9:00 – 10:30">
+    </div>
+    <div class="field" id="f-message">
+      <label for="message">留言</label>
+      <textarea id="message" name="message" maxlength="200" placeholder="选填，如随行人数、特殊需求等"></textarea>
+      <div class="err">留言请控制在 200 字以内</div>
     </div>
     <button id="submit" class="btn" type="submit">提交报名</button>
     <p class="note">信息仅用于本次开幕式报名登记</p>
@@ -153,12 +177,12 @@ footer{text-align:center;font-size:12px;color:#9A8F7D;margin-top:36px;letter-spa
 
   <section id="done" class="panel" aria-live="polite">
     <div class="seal"><span>报名</span><span>成功</span></div>
-    <h2 class="done-title">报名信息已生成</h2>
-    <p class="done-sub">请复制以下内容，微信发送给主办方</p>
+    <h2 class="done-title">报名信息已提交</h2>
+    <p class="done-sub" id="sendstatus">正在发送至主办方邮箱…</p>
     <div id="msg" class="msgbox"></div>
     <button id="copy" class="btn" type="button">复制报名信息</button>
     <button id="back" class="btn-ghost" type="button">返回修改</button>
-    <p class="hint">主办方收到即视为报名成功，<br>无需在本页二次提交。</p>
+    <p class="hint">报名信息已同步发送至主办方邮箱；<br>如需备份，可复制上方内容通过微信发送给主办方。</p>
   </section>
 
   <footer>OPENING CEREMONY · REGISTRATION</footer>
@@ -190,26 +214,75 @@ footer{text-align:center;font-size:12px;color:#9A8F7D;margin-top:36px;letter-spa
     e.preventDefault();
     var name=document.getElementById("name").value.trim();
     var phone=document.getElementById("phone").value.replace(/\s+/g,"");
+    var wechat=document.getElementById("wechat").value.trim();
     var email=document.getElementById("email").value.trim();
-    var remark=document.getElementById("remark").value.trim();
+    var org=document.getElementById("org").value.trim();
+    var title=document.getElementById("title").value.trim();
+    var inviter=document.getElementById("inviter").value.trim();
+    var date=document.getElementById("date").value;
+    var timeslot=document.getElementById("timeslot").value.trim();
+    var message=document.getElementById("message").value.trim();
 
     var ok=true;
     if(!name){setBad("f-name",true);ok=false;}else{setBad("f-name",false);}
     if(!/^1[3-9]\d{9}$/.test(phone)){setBad("f-phone",true);ok=false;}else{setBad("f-phone",false);}
     if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setBad("f-email",true);ok=false;}else{setBad("f-email",false);}
-    if(remark.length>200){setBad("f-remark",true);ok=false;}else{setBad("f-remark",false);}
+    if(message.length>200){setBad("f-message",true);ok=false;}else{setBad("f-message",false);}
     if(!ok){toast("请检查标红的内容");return;}
 
     var text="【开幕式报名】\n"+
       "姓名："+name+"\n"+
-      "手机号："+phone+"\n"+
+      "电话："+phone+"\n"+
+      "微信："+(wechat||"无")+"\n"+
       "邮箱："+(email||"无")+"\n"+
-      "备注："+(remark||"无");
+      "机构/公司："+(org||"无")+"\n"+
+      "职务："+(title||"无")+"\n"+
+      "邀约人："+(inviter||"无")+"\n"+
+      "参与日期："+(date||"无")+"\n"+
+      "参与时段："+(timeslot||"无")+"\n"+
+      "留言："+(message||"无");
     msg.textContent=text;
     form.style.display="none";
     done.style.display="block";
     window.scrollTo({top:0,behavior:"smooth"});
+
+    sendEmail({name:name,phone:phone,wechat:wechat,email:email,
+      organization:org,title:title,inviter:inviter,date:date,
+      timeslot:timeslot,message:message});
   });
+
+  var statusEl=document.getElementById("sendstatus");
+  function sendEmail(data){
+    var payload={
+      name:data.name,
+      phone:data.phone,
+      wechat:data.wechat||"无",
+      email:data.email||"无",
+      organization:data.organization||"无",
+      title:data.title||"无",
+      inviter:data.inviter||"无",
+      date:data.date||"无",
+      timeslot:data.timeslot||"无",
+      message:data.message||"无",
+      _subject:"【开幕式报名】",
+      _template:"table",
+      _captcha:"false"
+    };
+    if(data.email){payload._replyto=data.email;}
+    fetch("https://formsubmit.co/ajax/boyaexplore@outlook.com",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify(payload)
+    }).then(function(r){
+      if(!r.ok){throw new Error("http "+r.status);}
+      return r.json();
+    }).then(function(j){
+      if(j && String(j.success)==="true"){statusEl.textContent="已发送至主办方邮箱 ✓";}
+      else{throw new Error("declined");}
+    }).catch(function(){
+      statusEl.textContent="邮箱发送未成功：请复制下方内容，通过微信发送给主办方";
+    });
+  }
 
   function selectMsg(){
     var range=document.createRange();
@@ -254,9 +327,11 @@ footer{text-align:center;font-size:12px;color:#9A8F7D;margin-top:36px;letter-spa
     window.scrollTo({top:0,behavior:"smooth"});
   });
 
-  ["name","phone","email","remark"].forEach(function(id){
-    document.getElementById(id).addEventListener("input",function(){
-      document.getElementById("f-"+id).classList.remove("bad");
+  ["name","phone","wechat","email","org","title","inviter","date","timeslot","message"].forEach(function(id){
+    ["input","change"].forEach(function(ev){
+      document.getElementById(id).addEventListener(ev,function(){
+        document.getElementById("f-"+id).classList.remove("bad");
+      });
     });
   });
 })();
