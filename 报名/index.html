@@ -252,32 +252,38 @@ footer{text-align:center;font-size:12px;color:#9A8F7D;margin-top:36px;letter-spa
   });
 
   var statusEl=document.getElementById("sendstatus");
+  var ACCESS_KEY="待填入"; /* Web3Forms 访问密钥（由主办方邮箱收到后填入） */
   function sendEmail(data){
     var payload={
+      access_key:ACCESS_KEY,
+      subject:"【开幕式报名】",
+      from_name:"开幕式报名表",
+      botcheck:"",
       name:data.name,
       phone:data.phone,
       wechat:data.wechat||"无",
-      email:data.email||"无",
+      email:data.email||"",
       organization:data.organization||"无",
       title:data.title||"无",
       inviter:data.inviter||"无",
       date:data.date||"无",
       timeslot:data.timeslot||"无",
-      message:data.message||"无",
-      _subject:"【开幕式报名】",
-      _template:"table",
-      _captcha:"false"
+      message:data.message||"无"
     };
-    if(data.email){payload._replyto=data.email;}
-    fetch("https://formsubmit.co/ajax/boyaexplore@outlook.com",{
+    if(!data.email){delete payload.email;}
+    var ctrl=new AbortController();
+    var timer=setTimeout(function(){ctrl.abort();},12000);
+    fetch("https://api.web3forms.com/submit",{
       method:"POST",
       headers:{"Content-Type":"application/json","Accept":"application/json"},
-      body:JSON.stringify(payload)
+      body:JSON.stringify(payload),
+      signal:ctrl.signal
     }).then(function(r){
+      clearTimeout(timer);
       if(!r.ok){throw new Error("http "+r.status);}
       return r.json();
     }).then(function(j){
-      if(j && String(j.success)==="true"){statusEl.textContent="已发送至主办方邮箱 ✓";}
+      if(j && j.success){statusEl.textContent="已发送至主办方邮箱 ✓";}
       else{throw new Error("declined");}
     }).catch(function(){
       statusEl.textContent="邮箱发送未成功：请复制下方内容，通过微信发送给主办方";
