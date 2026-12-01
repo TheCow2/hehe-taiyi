@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F4F0E6">
 <meta name="format-detection" content="telephone=no,email=no">
-<title>开幕式报名</title>
-<meta name="description" content="开幕式报名表 · 填写提交后发送至主办方邮箱">
+<title>开幕式报名 · Opening Ceremony Registration</title>
+<meta name="description" content="开幕式报名表 · Opening Ceremony Registration — 填写提交后发送至主办方邮箱">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='3' fill='%23B0402E'/%3E%3Crect x='10' y='12' width='12' height='3' rx='1.4' fill='%23F4F0E6'/%3E%3Crect x='10' y='17' width='8' height='3' rx='1.4' fill='%23F4F0E6'/%3E%3C/svg%3E">
 <style>
 @font-face{
@@ -23,6 +23,7 @@
   --cinnabar:#B0402E;
   --cinnabar-dark:#973524;
   --cinnabar-soft:rgba(176,64,46,.12);
+  --roman:"Georgia","Times New Roman","Noto Serif","Times",serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 button,input,textarea{font:inherit;color:inherit;}
@@ -45,10 +46,12 @@ body{
 }
 @keyframes rise{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
 .top-rule{height:3px;background:var(--cinnabar);border-radius:2px;margin-bottom:26px;}
-.eyebrow{font-size:13px;letter-spacing:.22em;color:var(--sub);margin-bottom:10px;}
+.eyebrow{font-size:13px;letter-spacing:.18em;color:var(--sub);margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px;}
+.eyebrow .en{font-family:var(--roman);font-size:11.5px;letter-spacing:.14em;}
 h1{font-size:27px;font-weight:400;letter-spacing:.06em;line-height:1.4;margin-bottom:6px;}
-.ensub{font-size:13.5px;letter-spacing:.08em;color:var(--sub);margin-bottom:20px;}
+.ensub{font-family:var(--roman);font-size:13.5px;letter-spacing:.06em;color:var(--sub);margin-bottom:20px;}
 .guide{font-size:15px;color:var(--sub);text-align:justify;margin-bottom:22px;line-height:1.9;}
+.guide .en{display:block;font-family:var(--roman);font-size:13px;line-height:1.7;letter-spacing:.01em;margin-top:8px;}
 .panel{
   background:var(--card);
   border:1px solid var(--line);
@@ -57,8 +60,9 @@ h1{font-size:27px;font-weight:400;letter-spacing:.06em;line-height:1.4;margin-bo
   box-shadow:0 8px 22px rgba(43,39,33,.07);
 }
 .field{margin-bottom:18px;}
-.field label{display:block;font-size:13.5px;letter-spacing:.14em;color:var(--ink);margin-bottom:8px;}
+.field label{display:block;font-size:13.5px;letter-spacing:.12em;color:var(--ink);margin-bottom:6px;line-height:1.5;}
 .field label .req{color:var(--cinnabar);margin-left:3px;}
+.field label .en{display:block;font-family:var(--roman);font-size:11.5px;letter-spacing:.04em;color:var(--sub);margin-top:2px;}
 .field input,.field textarea{
   width:100%;border:1px solid var(--line);border-radius:3px;background:#FFFDF8;
   padding:10px 12px;font-size:16px;line-height:1.6;color:var(--ink);
@@ -69,18 +73,21 @@ h1{font-size:27px;font-weight:400;letter-spacing:.06em;line-height:1.4;margin-bo
 .field input:focus,.field textarea:focus{outline:none;border-color:var(--cinnabar);box-shadow:0 0 0 3px var(--cinnabar-soft);}
 .field textarea{min-height:92px;resize:vertical;}
 .err{display:none;font-size:12.5px;color:var(--cinnabar);margin-top:6px;letter-spacing:.03em;}
+.err .en{font-family:var(--roman);font-size:11.5px;letter-spacing:.01em;}
 .field.bad input,.field.bad textarea{border-color:var(--cinnabar);}
 .field.bad .err{display:block;}
 .btn{
   display:block;width:100%;border:0;border-radius:3px;cursor:pointer;
   background:var(--cinnabar);color:#FBF3E6;
-  font-size:16.5px;letter-spacing:.32em;text-indent:.32em;
-  padding:13px 0;margin-top:4px;
+  padding:11px 0 12px;margin-top:4px;line-height:1.3;
   transition:background .15s;
 }
+.btn .zh{display:block;font-size:16.5px;letter-spacing:.32em;text-indent:.32em;}
+.btn .en{display:block;font-family:var(--roman);font-size:10.5px;letter-spacing:.2em;text-indent:.2em;margin-top:4px;opacity:.95;}
 .btn:active{background:var(--cinnabar-dark);}
 .btn:disabled{background:#C9BBA9;cursor:default;}
 .note{font-size:12.5px;color:var(--sub);text-align:center;margin-top:18px;letter-spacing:.05em;}
+.note .en{display:block;font-family:var(--roman);letter-spacing:.02em;margin-top:2px;}
 
 /* ---- 报名成功视图 ---- */
 #done{display:none;}
@@ -88,11 +95,14 @@ h1{font-size:27px;font-weight:400;letter-spacing:.06em;line-height:1.4;margin-bo
   width:62px;height:62px;margin:8px auto 20px;
   border:2px solid var(--cinnabar);border-radius:6px;color:var(--cinnabar);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  font-size:17px;line-height:1.25;letter-spacing:.05em;
+  font-size:16px;line-height:1.22;letter-spacing:.05em;
   transform:rotate(-2deg);
 }
-.done-title{text-align:center;font-size:20px;font-weight:400;letter-spacing:.08em;margin-bottom:8px;}
+.seal .en{font-family:var(--roman);font-size:9px;letter-spacing:.02em;line-height:1.1;margin-top:1px;}
+.done-title{text-align:center;font-size:20px;font-weight:400;letter-spacing:.08em;margin-bottom:4px;}
+.done-title-en{font-family:var(--roman);text-align:center;font-size:13px;color:var(--sub);letter-spacing:.08em;margin-bottom:14px;}
 .done-sub{text-align:center;font-size:13px;color:var(--sub);margin-bottom:20px;letter-spacing:.04em;}
+.done-sub .en{font-family:var(--roman);font-size:12px;letter-spacing:.02em;}
 .msgbox{
   background:#FFFDF8;border:1px solid var(--line);border-radius:3px;
   padding:15px 16px;font-size:15px;line-height:2.05;white-space:pre-wrap;
@@ -101,12 +111,14 @@ h1{font-size:27px;font-weight:400;letter-spacing:.06em;line-height:1.4;margin-bo
 }
 .btn-ghost{
   display:block;width:100%;border:1px solid var(--line);border-radius:3px;background:transparent;
-  color:var(--ink);font-size:15px;letter-spacing:.2em;text-indent:.2em;
-  padding:11px 0;margin-top:12px;cursor:pointer;
+  color:var(--ink);padding:9px 0 10px;margin-top:12px;cursor:pointer;line-height:1.3;
 }
+.btn-ghost .zh{display:block;font-size:15px;letter-spacing:.2em;text-indent:.2em;}
+.btn-ghost .en{display:block;font-family:var(--roman);font-size:10.5px;letter-spacing:.08em;text-indent:.08em;color:var(--sub);margin-top:3px;}
 .btn-ghost:active{background:var(--card);}
 .hint{font-size:13px;color:var(--sub);text-align:center;margin-top:16px;line-height:1.8;}
-footer{text-align:center;font-size:12px;color:#9A8F7D;margin-top:36px;letter-spacing:.1em;}
+.hint .en{display:block;font-family:var(--roman);font-size:12px;letter-spacing:.01em;line-height:1.6;}
+footer{font-family:var(--roman);text-align:center;font-size:12px;color:#9A8F7D;margin-top:36px;letter-spacing:.1em;}
 .toast{
   position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));
   transform:translateX(-50%) translateY(20px);
@@ -115,77 +127,84 @@ footer{text-align:center;font-size:12px;color:#9A8F7D;margin-top:36px;letter-spa
   transition:opacity .25s,transform .25s;
   max-width:82vw;text-align:center;z-index:10;
 }
+.toast .en{font-family:var(--roman);font-size:12px;letter-spacing:.02em;opacity:.92;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top-rule"></div>
-  <div class="eyebrow">报名表 · REGISTRATION</div>
+  <div class="eyebrow"><span class="zh">报名表</span><span class="en">REGISTRATION FORM</span></div>
   <h1>开幕式报名</h1>
   <p class="ensub">Opening Ceremony · Registration</p>
-  <p class="guide">请填写以下信息。提交后，报名信息将发送至主办方邮箱；您也可以复制报名内容，通过微信发送给主办方。</p>
+  <p class="guide">请填写以下信息。提交后，报名信息将发送至主办方邮箱；您也可以复制报名内容，通过微信发送给主办方。<span class="en">Please fill in the details below. Once submitted, your registration will be emailed to the organizer; you may also copy the information and send it to the organizer via WeChat.</span></p>
 
   <form id="form" class="panel" novalidate>
     <div class="field" id="f-name">
-      <label for="name">姓名<span class="req">＊</span></label>
+      <label for="name"><span class="zh">姓名<span class="req">＊</span></span><span class="en">Name</span></label>
       <input id="name" name="name" type="text" maxlength="30" autocomplete="name" placeholder="请填写姓名">
-      <div class="err">请填写姓名</div>
+      <div class="err"><span class="zh">请填写姓名</span><span class="en">Please enter your name</span></div>
     </div>
     <div class="field" id="f-phone">
-      <label for="phone">手机号<span class="req">＊</span></label>
+      <label for="phone"><span class="zh">手机号<span class="req">＊</span></span><span class="en">Phone Number</span></label>
       <input id="phone" name="phone" type="tel" inputmode="tel" maxlength="11" autocomplete="tel" placeholder="11 位手机号">
-      <div class="err">请填写正确的 11 位手机号</div>
+      <div class="err"><span class="zh">请填写正确的 11 位手机号</span><span class="en">Please enter a valid 11-digit mobile number</span></div>
     </div>
     <div class="field" id="f-wechat">
-      <label for="wechat">微信</label>
+      <label for="wechat"><span class="zh">微信</span><span class="en">WeChat (optional)</span></label>
       <input id="wechat" name="wechat" type="text" maxlength="50" autocomplete="off" placeholder="选填，微信号">
     </div>
     <div class="field" id="f-email">
-      <label for="email">邮箱</label>
+      <label for="email"><span class="zh">邮箱</span><span class="en">Email (optional)</span></label>
       <input id="email" name="email" type="email" autocomplete="email" placeholder="选填">
-      <div class="err">邮箱格式不正确</div>
+      <div class="err"><span class="zh">邮箱格式不正确</span><span class="en">Invalid email address</span></div>
     </div>
     <div class="field" id="f-org">
-      <label for="org">机构 / 公司</label>
+      <label for="org"><span class="zh">机构 / 公司</span><span class="en">Organization / Company (optional)</span></label>
       <input id="org" name="organization" type="text" maxlength="60" autocomplete="organization" placeholder="选填">
     </div>
     <div class="field" id="f-title">
-      <label for="title">职务</label>
+      <label for="title"><span class="zh">职务</span><span class="en">Job Title (optional)</span></label>
       <input id="title" name="title" type="text" maxlength="30" autocomplete="organization-title" placeholder="选填">
     </div>
     <div class="field" id="f-inviter">
-      <label for="inviter">邀约人</label>
+      <label for="inviter"><span class="zh">邀约人</span><span class="en">Invited By (optional)</span></label>
       <input id="inviter" name="inviter" type="text" maxlength="30" placeholder="选填，邀请您参加的朋友 / 同事">
     </div>
     <div class="field" id="f-date">
-      <label for="date">参与日期</label>
+      <label for="date"><span class="zh">参与日期</span><span class="en">Attendance Date</span></label>
       <input id="date" name="date" type="date">
     </div>
     <div class="field" id="f-timeslot">
-      <label for="timeslot">参与时段</label>
+      <label for="timeslot"><span class="zh">参与时段</span><span class="en">Time Slot (optional)</span></label>
       <input id="timeslot" name="timeslot" type="text" maxlength="30" placeholder="选填，如 9:00 – 10:30">
     </div>
     <div class="field" id="f-message">
-      <label for="message">留言</label>
+      <label for="message"><span class="zh">留言</span><span class="en">Message (optional)</span></label>
       <textarea id="message" name="message" maxlength="200" placeholder="选填，如随行人数、特殊需求等"></textarea>
-      <div class="err">留言请控制在 200 字以内</div>
+      <div class="err"><span class="zh">留言请控制在 200 字以内</span><span class="en">Keep your message within 200 characters</span></div>
     </div>
-    <button id="submit" class="btn" type="submit">提交报名</button>
-    <p class="note">信息仅用于本次开幕式报名登记</p>
+    <button id="submit" class="btn" type="submit"><span class="zh">提交报名</span><span class="en">SUBMIT REGISTRATION</span></button>
+    <p class="note"><span class="zh">信息仅用于本次开幕式报名登记</span><span class="en">Your information is used solely for this registration.</span></p>
   </form>
 
   <section id="done" class="panel" aria-live="polite">
-    <div class="seal"><span>报名</span><span>成功</span></div>
+    <div class="seal"><span class="zh">报名</span><span class="zh">成功</span><span class="en">REGISTERED</span></div>
     <h2 class="done-title">报名信息已提交</h2>
-    <p class="done-sub" id="sendstatus">正在发送至主办方邮箱…</p>
+    <p class="done-title-en">Registration Submitted</p>
+    <p class="done-sub" id="sendstatus"><span class="zh">正在发送至主办方邮箱…</span></p>
     <div id="msg" class="msgbox"></div>
-    <button id="copy" class="btn" type="button">复制报名信息</button>
-    <button id="back" class="btn-ghost" type="button">返回修改</button>
-    <p class="hint">报名信息已同步发送至主办方邮箱；<br>如需备份，可复制上方内容通过微信发送给主办方。</p>
+    <button id="copy" class="btn" type="button"><span class="zh">复制报名信息</span><span class="en">COPY REGISTRATION INFO</span></button>
+    <button id="back" class="btn-ghost" type="button"><span class="zh">返回修改</span><span class="en">Back to Edit</span></button>
+    <p class="hint">
+      <span class="zh">报名信息已同步发送至主办方邮箱；</span>
+      <span class="en">Your registration has been emailed to the organizer;</span>
+      <span class="zh">如需备份，可复制上方内容通过微信发送给主办方。</span>
+      <span class="en">As a backup, copy the text above and send it via WeChat.</span>
+    </p>
   </section>
 
-  <footer>OPENING CEREMONY · REGISTRATION</footer>
+  <footer><span class="en">OPENING CEREMONY · REGISTRATION</span></footer>
 </div>
 <div id="toast" class="toast"></div>
 <script>
@@ -199,11 +218,21 @@ footer{text-align:center;font-size:12px;color:#9A8F7D;margin-top:36px;letter-spa
   var toastEl=document.getElementById("toast");
   var toastTimer=null;
 
-  function toast(t){
-    toastEl.textContent=t;
+  function toast(t,en){
+    toastEl.innerHTML="";
+    var zh=document.createElement("span");
+    zh.className="zh";
+    zh.textContent=t;
+    toastEl.appendChild(zh);
+    if(en){
+      var es=document.createElement("span");
+      es.className="en";
+      es.textContent=" · "+en;
+      toastEl.appendChild(es);
+    }
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2400);
+    toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2600);
   }
 
   function setBad(fid,bad){
@@ -228,7 +257,7 @@ footer{text-align:center;font-size:12px;color:#9A8F7D;margin-top:36px;letter-spa
     if(!/^1[3-9]\d{9}$/.test(phone)){setBad("f-phone",true);ok=false;}else{setBad("f-phone",false);}
     if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setBad("f-email",true);ok=false;}else{setBad("f-email",false);}
     if(message.length>200){setBad("f-message",true);ok=false;}else{setBad("f-message",false);}
-    if(!ok){toast("请检查标红的内容");return;}
+    if(!ok){toast("请检查标红的内容","Please check the fields marked in red");return;}
 
     var text="【开幕式报名】\n"+
       "姓名："+name+"\n"+
@@ -252,6 +281,19 @@ footer{text-align:center;font-size:12px;color:#9A8F7D;margin-top:36px;letter-spa
   });
 
   var statusEl=document.getElementById("sendstatus");
+  function setStatus(zh,en){
+    statusEl.innerHTML="";
+    var a=document.createElement("span");
+    a.className="zh";
+    a.textContent=zh;
+    statusEl.appendChild(a);
+    if(en){
+      var b=document.createElement("span");
+      b.className="en";
+      b.textContent=" · "+en;
+      statusEl.appendChild(b);
+    }
+  }
   var ACCESS_KEY="744df2e1-4b9f-4a9c-a6b2-cd3473dea4c4"; /* Web3Forms 访问密钥（报名邮件发至 boyaexplore@outlook.com） */
   function sendEmail(data){
     var payload={
@@ -283,10 +325,10 @@ footer{text-align:center;font-size:12px;color:#9A8F7D;margin-top:36px;letter-spa
       if(!r.ok){throw new Error("http "+r.status);}
       return r.json();
     }).then(function(j){
-      if(j && j.success){statusEl.textContent="已发送至主办方邮箱 ✓";}
+      if(j && j.success){setStatus("已发送至主办方邮箱 ✓","Sent to the organizer ✓");}
       else{throw new Error("declined");}
     }).catch(function(){
-      statusEl.textContent="邮箱发送未成功：请复制下方内容，通过微信发送给主办方";
+      setStatus("邮箱发送未成功：请复制下方内容，通过微信发送给主办方","Email failed — please copy the text below and send it via WeChat");
     });
   }
 
@@ -298,13 +340,15 @@ footer{text-align:center;font-size:12px;color:#9A8F7D;margin-top:36px;letter-spa
     sel.addRange(range);
   }
 
+  var copyZh=copyBtn.querySelector(".zh");
+  var copyEn=copyBtn.querySelector(".en");
   copyBtn.addEventListener("click",function(){
     var text=msg.textContent;
-    var label=copyBtn.textContent;
     function ok(){
-      copyBtn.textContent="已复制 ✓";
-      toast("已复制，去微信粘贴发送即可");
-      setTimeout(function(){copyBtn.textContent=label;},2400);
+      copyZh.textContent="已复制 ✓";
+      copyEn.textContent="COPIED";
+      toast("已复制，去微信粘贴发送即可","Copied — paste it in WeChat and send");
+      setTimeout(function(){copyZh.textContent="复制报名信息";copyEn.textContent="COPY REGISTRATION INFO";},2400);
     }
     function fallback(){
       var ta=document.createElement("textarea");
@@ -320,7 +364,7 @@ footer{text-align:center;font-size:12px;color:#9A8F7D;margin-top:36px;letter-spa
       document.body.removeChild(ta);
       if(worked){ok();return;}
       selectMsg();
-      toast("复制受限：内容已选中，请长按复制");
+      toast("复制受限：内容已选中，请长按复制","Copy blocked — text selected, press and hold to copy");
     }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(ok,fallback);
